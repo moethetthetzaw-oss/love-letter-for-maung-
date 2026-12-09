@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Letter for မောင်</title>
+<style>
+:root{--paper:#f6f1e8;--paper2:#fffdf8;--ink:#51483d;--muted:#958675;--gold:#b69a6c;--line:#e6dccb;--rose:#a96f76}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#fffdf8 0,#f5efe5 48%,#eae0d1 100%);color:var(--ink);font-family:Georgia,"Noto Serif Myanmar","Myanmar Text",serif;display:grid;place-items:center;padding:22px}
+.shell{width:min(100%,760px);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px/1.4 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 4px 14px}
+.card{background:rgba(255,253,248,.92);border:1px solid #e8dece;box-shadow:0 24px 70px #75634a20,0 2px 8px #75634a10;border-radius:5px;padding:clamp(24px,6vw,58px);min-height:520px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #eee5d8;pointer-events:none}
+.ornament{color:var(--gold);text-align:center;font-size:22px;letter-spacing:.45em;margin:8px 0 25px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.24em;color:var(--gold);text-align:center;text-transform:uppercase}
+h1{font-weight:400;font-size:clamp(32px,7vw,54px);line-height:1.2;text-align:center;margin:18px 0;color:#55483b}
+h2{font-size:clamp(25px,5vw,34px);font-weight:400;text-align:center;margin:12px 0 25px;color:#655546}
+.copy{font-size:17px;line-height:2.05;text-align:center;white-space:pre-line;max-width:520px;margin:0 auto;color:#756858}
+.sub{font-size:13px;line-height:1.9;text-align:center;color:#9a8a78;margin:16px auto 0;max-width:480px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:28px 0}
+.actions{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:34px;position:relative;min-height:54px}
+button{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);padding:15px 24px;background:#fffdf8;color:#766044;cursor:pointer;transition:all .35s ease;border-radius:2px}
+button.primary{background:#a77b67;color:white;border-color:#a77b67;box-shadow:0 8px 22px #a77b6730}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #7b65401c}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b69a6c;outline-offset:3px}
+#noBtn{background:transparent;border-color:#d7cbbb;color:#948879}
+#progress{display:flex;justify-content:center;gap:7px;margin:24px 0 0}
+.dot{width:5px;height:5px;border-radius:50%;background:#ded3c3}
+.dot.active{background:var(--gold);width:18px;border-radius:10px}
+.footer{text-align:center;font:9px Arial,sans-serif;letter-spacing:.2em;color:#aa9b88;margin:16px}
+.editor{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.editor.open{display:block}
+.editor label{display:block;font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);margin:12px 0 6px}
+input,textarea{width:100%;background:#fffdf8;border:1px solid var(--line);padding:11px;color:var(--ink);font:14px Georgia,"Myanmar Text",serif}
+textarea{min-height:85px;resize:vertical;line-height:1.7}
+.smallbtn{padding:10px 14px;font-size:10px}
+.question{font-size:clamp(25px,6vw,40px);text-align:center;line-height:1.5;margin:20px 0;color:#5c4a3d}
+.yeswrap{width:100%;display:flex;justify-content:center;align-items:center;min-height:80px;overflow:visible}
+#yesBtn{font-size:14px;transform-origin:center;z-index:2;white-space:nowrap}
+#noBtn{z-index:1}
+.endheart{font-size:45px;text-align:center;color:#b47e7d;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+@media(max-width:480px){.card{min-height:500px;padding:27px 22px}.copy{font-size:15px}.actions{gap:8px}button{padding:13px 17px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><span>A PRIVATE LETTER</span><span>FOR မောင် · 2026</span></div>
+  <main class="card" id="card">
+    <div class="ornament">✦　✧　✦</div>
+    <div id="content">
+      <div class="kicker">A little something from the heart</div>
+      <h1>A Letter for မောင်</h1>
+      <p class="copy">တချို့စကားတွေကို ပါးစပ်ကပြောဖို့ခက်တယ်။<br>ဒါကြောင့် ဒီစာလေးရေးလိုက်တာပါ။</p>
+      <p class="sub">Take your time. There is no rush.</p>
+      <div class="actions"><button class="primary" id="openBtn">OPEN THE LETTER　↗</button></div>
+    </div>
+    <div id="progress" aria-label="Letter progress"></div>
+    <section class="editor" id="editor">
+      <div class="kicker">MAKE IT YOURS</div>
+      <label for="editTitle">LETTER HEADING</label>
+      <input id="editTitle" value="Dear မောင်,">
+      <label for="editBody">LETTER TEXT</label>
+      <textarea id="editBody">နော်တို့နှစ်ယောက် အတူတူဖြတ်သန်းခဲ့တဲ့ အချိန်လေးတွေကို အခုထိ သတိရနေတုန်းပဲ။</textarea>
+      <div class="actions"><button class="smallbtn" id="saveEdit">SAVE THIS PAGE</button><button class="smallbtn" id="closeEdit">CLOSE EDITOR</button></div>
+    </section>
+  </main>
+  <div class="actions" style="margin-top:12px"><button class="smallbtn" id="editToggle">EDIT LETTER TEXT</button><button class="smallbtn" id="restart">RESTART</button></div>
+  <div class="footer">WRITTEN WITH LOVE · ONE PAGE AT A TIME</div>
+</div>
+<script>
+const pages=[
+ {tag:"01 / THE BEGINNING",title:"Dear မောင်,",body:"နော် ဘယ်ကနေစပြောရမလဲတောင် မသိတော့ဘူး။\nဒါပေမဲ့ ရင်ထဲမှာပြောချင်နေတဲ့ စကားလေးတွေ အများကြီးရှိတယ်။ ဒီနေ့တော့ အဲဒီစကားတွေကို မောင်ဖတ်ကြည့်စေချင်တယ်။"},
+ {tag:"02 / OUR MEMORIES",title:"Remember us?",body:"နော်တို့နှစ်ယောက် အတူတူရယ်ခဲ့ကြတာတွေ၊ စကားတွေ အများကြီးပြောခဲ့ကြတာတွေ၊ သေးသေးလေးကအစ ပျော်ခဲ့ကြတာတွေကို နော် မမေ့သေးဘူး။\nအဲဒီအမှတ်တရလေးတွေက နော့်အတွက် တန်ဖိုးရှိနေတုန်းပဲ။"},
+ {tag:"03 / MY FEELINGS",title:"I miss you.",body:"တစ်ခါတလေ အရာအားလုံး အရင်လိုမဟုတ်တော့တာကို လက်ခံဖို့ခက်တယ်။\nမောင့်ကို သတိရတယ်။ နော်တို့ရဲ့ အရင်ကအချိန်တွေကိုလည်း သတိရတယ်။"},
+ {tag:"04 / WHAT I WISH",title:"A little hope.",body:"အမှားတွေကို ထပ်မလုပ်ဘဲ တစ်ယောက်နဲ့တစ်ယောက် ပိုနားလည်ပေးပြီး ဖြည်းဖြည်းချင်း ပြန်တည်ဆောက်ကြည့်ချင်တယ်။\nအရာအားလုံးကို တစ်ရက်တည်း ပြောင်းလဲဖို့မလိုပါဘူး။ အတူတူကြိုးစားကြည့်ချင်တာပါ။"},
+ {tag:"05 / MY LAST WORDS",title:"One thing to know...",body:"မောင်ရေ... နော် မောင့်ကို တကယ်ချစ်တယ်။\nဒီစာလေးက မောင့်ကို အတင်းပြန်လာခိုင်းဖို့ မဟုတ်ဘူး။ နော့်ရင်ထဲက စကားတွေကို သိစေချင်လို့ပါ။"}
+];
+let page=-1,noClicks=0,customTitle=null,customBody=null;
+const content=document.getElementById('content'),progress=document.getElementById('progress');
+function dots(){progress.innerHTML='';for(let i=0;i<6;i++){let d=document.createElement('span');d.className='dot'+(i<=page?' active':'');progress.appendChild(d)}}
+function render(){
+ dots();
+ if(page===-1){content.innerHTML=`<div class="kicker">A little something from the heart</div><h1>A Letter for မောင်</h1><p class="copy">တချို့စကားတွေကို ပါးစပ်ကပြောဖို့ခက်တယ်။<br>ဒါကြောင့် ဒီစာလေးရေးလိုက်တာပါ။</p><p class="sub">Take your time. There is no rush.</p><div class="actions"><button class="primary" id="openBtn">OPEN THE LETTER　↗</button></div>`;document.getElementById('openBtn').onclick=()=>{page=0;render()};return}
+ if(page<5){let p=pages[page];content.innerHTML=`<div class="kicker">${p.tag}</div><h2>${customTitle??p.title}</h2><p class="copy">${(customBody??p.body).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p><div class="rule"></div><p class="sub">PAGE ${page+1} OF 5</p><div class="actions"><button id="backBtn">← BACK</button><button class="primary" id="nextBtn">${page===4?'THE QUESTION　↗':'NEXT PAGE　↗'}</button></div>`;
+ document.getElementById('backBtn').onclick=()=>{page--;render()};document.getElementById('nextBtn').onclick=()=>{page++;render()};return}
+ if(page===5){content.innerHTML=`<div class="kicker">THE QUESTION</div><h2>မောင်ရေ...</h2><div class="question">Can we give us<br>another chance?</div><p class="sub">နော်တို့နှစ်ယောက် ပိုနားလည်ပေးပြီး ပိုကောင်းတဲ့အမှတ်တရတွေ ဖန်တီးကြည့်ချင်တယ်။</p><div class="rule"></div><div class="yeswrap"><button class="primary" id="yesBtn">YES　♥</button></div><div class="actions"><button id="noBtn">NO</button></div><p class="sub" id="hint">${noClicks===0?'Choose what feels right.':'Are you sure? The YES button is growing…'}</p>`;
+ let y=document.getElementById('yesBtn'),n=document.getElementById('noBtn');let scale=Math.min(1+noClicks*.48,5.2);y.style.transform=`scale(${scale})`;y.style.padding=`${14+noClicks*2}px ${24+noClicks*7}px`;y.onclick=()=>{page=6;render()};n.onclick=()=>{noClicks++;if(noClicks>=6){n.style.display='none';document.getElementById('hint').textContent='Only YES is left on this little page. You can still close it if you wish.'}renderQuestionKeep();};return}
+ if(page===6){content.innerHTML=`<div class="kicker">A NEW CHAPTER</div><div class="endheart">♡</div><h1>ချစ်တယ် မောင်။</h1><p class="copy">နော်တို့နှစ်ယောက် ပိုနားလည်ပေးနိုင်ကြပြီး ပိုကောင်းတဲ့အမှတ်တရတွေ ဖန်တီးနိုင်ကြမယ်လို့ မျှော်လင့်တယ်။</p><div class="rule"></div><p class="sub">WITH LOVE, ALWAYS.</p><h2 style="font-size:18px;letter-spacing:.2em">THE END.</h2>`;progress.innerHTML='';}
+}
+function renderQuestionKeep(){
+ let n=document.getElementById('noBtn'),y=document.getElementById('yesBtn'),hint=document.getElementById('hint');
+ if(n){let scale=Math.min(1+noClicks*.48,5.2);y.style.transform=`scale(${scale})`;y.style.padding=`${14+noClicks*2}px ${24+noClicks*7}px`;hint.textContent=noClicks>=6?'Only YES is left on this little page. You can still close it if you wish.':'Are you sure? The YES button is growing…';if(noClicks>=6)n.style.display='none';}
+}
+document.getElementById('editToggle').onclick=()=>document.getElementById('editor').classList.toggle('open');
+document.getElementById('closeEdit').onclick=()=>document.getElementById('editor').classList.remove('open');
+document.getElementById('saveEdit').onclick=()=>{customTitle=document.getElementById('editTitle').value;customBody=document.getElementById('editBody').value;if(page>=0&&page<5)render();document.getElementById('editor').classList.remove('open')};
+document.getElementById('restart').onclick=()=>{page=-1;noClicks=0;customTitle=null;customBody=null;render()};
+render();
+</script>
+</body>
+</html>
